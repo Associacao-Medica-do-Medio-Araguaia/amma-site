@@ -132,10 +132,8 @@ model Member {
   passwordHash String? // null se a conta só existe via Google
   googleId     String? @unique // "sub" do token do Google, se logou por lá
 
-  // CRM é único só dentro do mesmo estado (UF) — dois médicos de estados diferentes podem ter o
-  // mesmo número. Verificado na hora do cadastro contra a API do consultacrm.com.br (ver
-  // src/lib/crm.ts); se a verificação falhar por erro da API (não por CRM inválido), o cadastro
-  // ainda é criado mas crmVerifiedAt fica null, para o admin conferir manualmente depois.
+  // CRM é opcional e apenas informativo (sem verificação). O par crm/crmUf continua único.
+  // crmVerifiedName e crmVerifiedAt não são mais preenchidos; mantidos para não exigir migração.
   crm             String?
   crmUf           String?
   crmVerifiedName String? // nome retornado pela consulta, para o admin comparar com o nome informado

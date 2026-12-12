@@ -18,9 +18,9 @@ interface CreateBookingBody {
 
 export async function POST(request: NextRequest) {
   const member = await getCurrentMember();
-  if (!member || !member.crm || !member.phone) {
+  if (!member || !member.phone) {
     return NextResponse.json(
-      { error: "Você precisa estar logado, com CRM e telefone cadastrados, para reservar." },
+      { error: "Você precisa estar logado, com telefone cadastrado, para reservar." },
       { status: 401 },
     );
   }
