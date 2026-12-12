@@ -49,10 +49,9 @@ export default function CompleteProfileForm({
     <form onSubmit={handleSubmit} className="mt-4 max-w-sm flex flex-col gap-4">
       <div className="grid grid-cols-[1fr_104px] gap-3">
         <label className={`${labelClass} min-w-0`}>
-          CRM
+          CRM (opcional)
           <input
             type="text"
-            required
             placeholder="12345"
             value={crm}
             onChange={(e) => setCrm(e.target.value)}
@@ -61,8 +60,8 @@ export default function CompleteProfileForm({
         </label>
         <label className={`${labelClass} min-w-0`}>
           UF
-          <select required value={crmUf} onChange={(e) => setCrmUf(e.target.value)} className={`${inputClass} min-w-0`}>
-            <option value="" disabled>
+          <select value={crmUf} onChange={(e) => setCrmUf(e.target.value)} className={`${inputClass} min-w-0`}>
+            <option value="">
               --
             </option>
             {BRAZIL_UF_CODES.map((uf) => (

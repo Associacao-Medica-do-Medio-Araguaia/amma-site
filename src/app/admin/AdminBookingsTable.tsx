@@ -15,8 +15,6 @@ export interface AdminBookingRow {
   customerEmail: string;
   customerPhone: string;
   customerCrm: string;
-  customerCrmVerified: boolean;
-  customerCrmVerifiedName: string;
   shiftLabel: string | null;
   startHour: number | null;
   hours: number | null;
@@ -113,19 +111,8 @@ export default function AdminBookingsTable({ bookings }: { bookings: AdminBookin
                 <Field label="Espaço">{booking.spaceName}</Field>
                 <Field label="Cliente">
                   {booking.customerName}
-                  <div className="text-xs text-muted-foreground">
-                    CRM: {booking.customerCrm}
-                    {booking.customerCrm && !booking.customerCrmVerified && (
-                      <span className="ml-1 text-amber-600">(não verificado — conferir manualmente)</span>
-                    )}
-                  </div>
-                  {booking.customerCrmVerified && (
-                    <div className="text-xs text-muted-foreground">
-                      Consta como: {booking.customerCrmVerifiedName}
-                      {booking.customerCrmVerifiedName.toLowerCase() !== booking.customerName.toLowerCase() && (
-                        <span className="ml-1 text-amber-600">(nome diferente do cadastro — conferir)</span>
-                      )}
-                    </div>
+                  {booking.customerCrm && (
+                    <div className="text-xs text-muted-foreground">CRM: {booking.customerCrm}</div>
                   )}
                 </Field>
                 <Field label="Contato">

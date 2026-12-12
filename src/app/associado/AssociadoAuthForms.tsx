@@ -191,10 +191,9 @@ export default function AssociadoAuthForms({ googleClientId }: { googleClientId?
           </label>
           <div className="grid grid-cols-[1fr_104px] gap-3">
             <label className={`${labelClass} min-w-0`}>
-              CRM
+              CRM (opcional)
               <input
                 type="text"
-                required
                 placeholder="12345"
                 value={crm}
                 onChange={(e) => setCrm(e.target.value)}
@@ -203,8 +202,8 @@ export default function AssociadoAuthForms({ googleClientId }: { googleClientId?
             </label>
             <label className={`${labelClass} min-w-0`}>
               UF
-              <select required value={crmUf} onChange={(e) => setCrmUf(e.target.value)} className={`${inputClass} min-w-0`}>
-                <option value="" disabled>
+              <select value={crmUf} onChange={(e) => setCrmUf(e.target.value)} className={`${inputClass} min-w-0`}>
+                <option value="">
                   --
                 </option>
                 {BRAZIL_UF_CODES.map((uf) => (
@@ -283,9 +282,9 @@ export default function AssociadoAuthForms({ googleClientId }: { googleClientId?
       <p className="md:text-center mt-6 text-[13.5px] leading-relaxed text-muted-foreground">
         Ainda não tem acesso?{" "}
         <button type="button" onClick={() => setTab("register")} className="font-semibold text-secondary">
-          Cadastre-se com seu CRM
-        </button>{" "}
-        — a verificação é automática e leva alguns segundos.
+          Cadastre-se
+        </button>
+        .
       </p>
     </div>
   );

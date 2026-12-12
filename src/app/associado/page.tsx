@@ -80,11 +80,11 @@ export default async function AssociadoPage({
       <div className="mt-8 grid gap-8 md:grid-cols-[260px_1fr] md:items-start">
         <MemberProfileCard member={member} />
 
-        {!member.crm || !member.phone ? (
+        {!member.phone ? (
           <section>
             <h2 className="text-xl font-semibold text-foreground">Complete seu cadastro</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Falta seu CRM e telefone para liberar as reservas.
+              Falta seu telefone para liberar as reservas.
             </p>
             <CompleteProfileForm initialCrm={member.crm} initialCrmUf={member.crmUf} initialPhone={member.phone} />
           </section>
@@ -123,8 +123,8 @@ function MemberProfileCard({ member }: { member: Member }) {
           <p className="font-medium truncate">{member.name}</p>
           {member.crm && (
             <p className="text-xs text-muted-foreground">
-              CRM {member.crm}/{member.crmUf}
-              {!member.crmVerifiedAt && <span className="text-amber-600"> · pendente</span>}
+              CRM {member.crm}
+              {member.crmUf && `/${member.crmUf}`}
             </p>
           )}
         </div>
